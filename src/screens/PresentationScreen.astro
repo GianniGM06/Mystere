@@ -1,0 +1,56 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+import { CATEGORIES } from "../stores/parcours";
+---
+
+<section
+  data-screen="presentation"
+  hidden
+  class="screen flex min-h-screen flex-col items-center justify-center px-6 py-20"
+>
+  <div class="flex w-full max-w-[640px] flex-col">
+    <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+      L'invitation
+    </p>
+
+    <div
+      class="mt-8 flex flex-col gap-5 text-pretty font-serif text-2xl font-light leading-relaxed text-foreground/85 sm:text-3xl"
+    >
+      <p>Voici ce que je te propose.</p>
+      <p>
+        Va explorer <a
+          href="https://www.passagedudesir.com/collections/passage-du-desir-brand"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-bordeaux underline decoration-bordeaux/40 underline-offset-4 transition-colors duration-300 hover:decoration-bordeaux"
+          >Passage du Désir</a
+        >. Prends le temps que tu veux.
+      </p>
+      <p>
+        Si quelque chose te tente, dans une des trois propositions ci-dessous,
+        reviens ici et colle le lien.
+      </p>
+      <p>Tu peux en mettre un, deux, trois, ou aucun. C'est toi qui choisis.</p>
+    </div>
+
+    <ol class="mt-12 flex flex-col gap-5">
+      {
+        CATEGORIES.map((c, i) => (
+          <li class="flex items-baseline gap-5">
+            <span class="font-sans text-xs tabular-nums tracking-[0.2em] text-muted-foreground">
+              0{i + 1}
+            </span>
+            <span class="font-serif text-xl font-light italic leading-snug text-foreground sm:text-2xl">
+              {c.title}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-16 flex flex-col items-center">
+      <hr class="mb-12 h-px w-16 border-0 bg-foreground/20" />
+      <ProgressButton goto="collection">Continuer</ProgressButton>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import IntroScreen from "../screens/IntroScreen.astro";
+import MathPuzzle from "../components/MathPuzzle.astro";
+import PresentationScreen from "../screens/PresentationScreen.astro";
+import CollectionScreen from "../screens/CollectionScreen.astro";
+import RecapScreen from "../screens/RecapScreen.astro";
+import ValidationScreen from "../screens/ValidationScreen.astro";
+import Redactle from "../components/Redactle.astro";
+import FinalScreen from "../screens/FinalScreen.astro";
+---
+
+<BaseLayout title="Le Parcours">
+  <main class="relative w-full">
+    <IntroScreen />
+    <MathPuzzle />
+    <PresentationScreen />
+    <CollectionScreen />
+    <RecapScreen />
+    <ValidationScreen />
+    <Redactle />
+    <FinalScreen />
+  </main>
+
+  <script>
+    import { initParcours } from "../stores/parcours";
+    import { initCollection } from "../scripts/collection";
+    import { initRecap } from "../scripts/recap";
+    import { initValidation } from "../scripts/validation";
+    import { initRedactle } from "../scripts/redactle";
+    // Ordre important :
+    //  - initRecap enregistre son écouteur "parcours:enter" AVANT l'émission ;
+    //  - initParcours restaure l'état (localStorage) et affiche le 1er écran ;
+    //  - initCollection rend ensuite les cartes restaurées (état déjà chargé).
+    initRecap();
+    initValidation();
+    initRedactle();
+    initParcours();
+    initCollection();
+  </script>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+import { CATEGORIES } from "../stores/parcours";
+---
+
+<section
+  data-screen="collection"
+  hidden
+  class="screen flex min-h-screen flex-col items-center px-6 py-20"
+>
+  <div class="flex w-full max-w-[640px] flex-col">
+    <header class="flex flex-col">
+      <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+        La collecte
+      </p>
+      <p
+        class="mt-6 max-w-lg text-pretty font-serif text-2xl font-light leading-relaxed text-foreground/80 sm:text-3xl"
+      >
+        Colle ici ce qui te tente. Autant de liens que tu veux dans l'une ou
+        l'autre.
+      </p>
+    </header>
+
+    <div class="mt-16 flex flex-col gap-20">
+      {
+        CATEGORIES.map((category) => (
+          <section data-cat={category.key} class="flex flex-col">
+            <h2 class="font-serif text-3xl font-light italic leading-tight tracking-tight text-foreground">
+              {category.title}
+            </h2>
+            <p class="mt-2 font-sans text-xs tracking-wide text-muted-foreground">
+              {category.subtitle}
+            </p>
+
+            <form class="add-form mt-6 flex items-center gap-3">
+              <input
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                class="add-input h-12 w-full rounded-xl border border-foreground/15 bg-card/40 px-4 font-sans text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors duration-300 focus:border-foreground/40 focus:outline-none"
+                placeholder="Colle un lien ici"
+                aria-label={`Ajouter un lien — ${category.title}`}
+              />
+              <button
+                type="submit"
+                aria-label="Ajouter"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-foreground/20 text-foreground transition-colors duration-300 ease-out hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </form>
+
+            <ul class="cards mt-6 flex flex-col gap-3" />
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="mt-20 flex flex-col items-center">
+      <hr class="mb-12 h-px w-16 border-0 bg-foreground/20" />
+      <ProgressButton goto="recap">Voir le récapitulatif</ProgressButton>
+    </div>
+  </div>
+</section>

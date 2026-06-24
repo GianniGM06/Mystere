@@ -1,0 +1,42 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+---
+
+<section
+  data-screen="recap"
+  hidden
+  class="screen flex min-h-screen flex-col items-center px-6 py-20"
+>
+  <div class="flex w-full max-w-[640px] flex-col">
+    <header class="animate-parcours-in flex flex-col">
+      <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+        Le récapitulatif
+      </p>
+      <p
+        class="mt-6 max-w-lg text-pretty font-serif text-2xl font-light leading-relaxed text-foreground/80 sm:text-3xl"
+      >
+        Voici ta sélection. Tu peux la parcourir avant de la valider.
+      </p>
+    </header>
+
+    {/* Reconstruit à chaque entrée par recap.ts */}
+    <div id="recap-sections" class="mt-20 flex flex-col gap-24"></div>
+
+    <div class="mt-24 flex flex-col gap-4 sm:flex-row sm:justify-center">
+      <ProgressButton variant="secondary" goto="collection">
+        Modifier
+      </ProgressButton>
+      <ProgressButton variant="primary" id="recap-validate">
+        Valider
+      </ProgressButton>
+    </div>
+
+    <p
+      id="recap-error"
+      role="alert"
+      class="mt-6 text-center font-sans text-xs uppercase tracking-[0.25em] text-bordeaux opacity-0 transition-opacity duration-300"
+    >
+      L'envoi n'a pas abouti. Réessaie.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+---
+
+<section
+  data-screen="validation"
+  hidden
+  class="screen flex min-h-screen flex-col items-center justify-center px-6 py-20"
+>
+  <article class="flex w-full max-w-md flex-col items-center text-center">
+    <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+      Reçu
+    </p>
+
+    <h1
+      class="mt-10 text-balance font-serif text-5xl font-light leading-tight tracking-tight sm:text-6xl"
+    >
+      C'est fait.
+    </h1>
+
+    <hr class="my-10 h-px w-16 border-0 bg-foreground/30" />
+
+    <ProgressButton goto="redactle">Continuer</ProgressButton>
+  </article>
+</section>

@@ -1,0 +1,41 @@
+---
+interface Props {
+  variant?: "outline" | "primary" | "secondary";
+  goto?: string;
+  type?: "button" | "submit";
+  id?: string;
+  class?: string;
+  disabled?: boolean;
+}
+
+const {
+  variant = "outline",
+  goto,
+  type = "button",
+  id,
+  class: className = "",
+  disabled = false,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center font-sans text-xs uppercase tracking-[0.3em] transition-all duration-500 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed";
+
+const variants: Record<string, string> = {
+  outline:
+    "border border-foreground/40 px-10 py-3 text-foreground hover:bg-foreground hover:text-background focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-foreground",
+  primary:
+    "border border-bordeaux bg-bordeaux px-12 py-3 text-bordeaux-foreground hover:opacity-90 focus-visible:ring-bordeaux disabled:opacity-40",
+  secondary:
+    "border border-foreground/30 px-10 py-3 text-foreground/80 hover:border-foreground/60 hover:text-foreground focus-visible:ring-ring",
+};
+---
+
+<button
+  id={id}
+  type={type}
+  data-goto={goto}
+  disabled={disabled}
+  class={`${base} ${variants[variant]} ${className}`}
+>
+  <slot />
+</button>

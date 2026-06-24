@@ -1,0 +1,118 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+import { TEXT, tokenize } from "../scripts/redactle-data";
+
+const tokens = tokenize(TEXT);
+---
+
+<section
+  data-screen="redactle"
+  hidden
+  class="screen flex min-h-screen flex-col items-center px-6 py-20"
+>
+  <div class="flex w-full max-w-[640px] flex-col">
+    <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+      Un dernier jeu
+    </p>
+    <p
+      class="mt-6 max-w-lg text-pretty font-serif text-2xl font-light leading-relaxed text-foreground/80 sm:text-3xl"
+    >
+      Cette page est masquée. Dévoile-la mot après mot, puis devine son titre.
+    </p>
+
+    {/* L'article masqué */}
+    <p
+      class="rdx-article mt-12 whitespace-pre-wrap font-serif text-lg font-light leading-loose text-foreground"
+    >
+      {
+        tokens.map((tok) =>
+          tok.word ? (
+            <span class={`rdx-word${tok.masked ? " rdx-masked" : ""}`} data-w={tok.masked ? tok.norm : undefined}>{tok.text}</span>
+          ) : (
+            tok.text
+          ),
+        )
+      }
+    </p>
+
+    {/* Contrôles */}
+    <div id="rdx-controls" class="mt-14 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <form class="rdx-word-form flex items-center gap-3">
+          <input
+            type="text"
+            autocomplete="off"
+            class="rdx-word-input h-12 w-full rounded-xl border border-foreground/15 bg-card/40 px-4 font-sans text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors duration-300 focus:border-foreground/40 focus:outline-none"
+            placeholder="Propose un mot"
+            aria-label="Proposer un mot"
+          />
+          <button
+            type="submit"
+            class="h-12 shrink-0 rounded-xl border border-foreground/20 px-5 font-sans text-xs uppercase tracking-[0.2em] text-foreground transition-colors duration-300 ease-out hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >Révéler</button
+          >
+        </form>
+        <p class="font-sans text-xs tracking-wide text-muted-foreground">
+          <span id="rdx-count">0</span> proposition<span class="sr-only">s</span>
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <hr class="h-px w-full border-0 bg-foreground/15" />
+        <form class="rdx-title-form mt-3 flex items-center gap-3">
+          <input
+            type="text"
+            autocomplete="off"
+            class="rdx-title-input h-12 w-full rounded-xl border border-foreground/15 bg-card/40 px-4 font-sans text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors duration-300 focus:border-foreground/40 focus:outline-none"
+            placeholder="Le titre de la page"
+            aria-label="Proposer le titre de la page"
+          />
+          <button
+            type="submit"
+            class="h-12 shrink-0 rounded-xl border border-foreground/20 px-5 font-sans text-xs uppercase tracking-[0.2em] text-foreground transition-colors duration-300 ease-out hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >Deviner</button
+          >
+        </form>
+        <p
+          id="rdx-title-error"
+          role="alert"
+          class="font-sans text-xs uppercase tracking-[0.25em] text-bordeaux opacity-0 transition-opacity duration-300"
+        >
+          Pas encore.
+        </p>
+      </div>
+    </div>
+
+    {/* Écran de réussite */}
+    <div id="rdx-done" hidden class="mt-16 flex flex-col items-center text-center">
+      <hr class="mb-10 h-px w-16 border-0 bg-foreground/30" />
+      <p class="font-serif text-3xl font-light italic leading-relaxed text-foreground/85 sm:text-4xl">
+        Trouvé.
+      </p>
+      <p class="mt-4 max-w-sm font-serif text-xl font-light leading-relaxed text-foreground/70">
+        Tu l'as déshabillée jusqu'au titre. J'ai hâte d'en faire autant…
+      </p>
+      <ProgressButton goto="final" class="mt-10">Continuer</ProgressButton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rdx-word {
+    border-radius: 3px;
+    transition: background-color 450ms ease, color 450ms ease;
+  }
+  .rdx-word.rdx-masked {
+    background-color: var(--color-foreground);
+    color: transparent;
+    padding: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rdx-word {
+      transition: none;
+    }
+  }
+</style>

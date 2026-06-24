@@ -1,0 +1,14 @@
+# build output
+dist/
+# astro
+.astro/
+# dependencies
+node_modules/
+# environment — ne jamais committer le vrai webhook
+.env
+.env.production
+.env.local
+# logs & os
+npm-debug.log*
+.DS_Store
+Thumbs.db

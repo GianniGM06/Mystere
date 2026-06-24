@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Polices self-hostées (fontsource) */
+@import "@fontsource-variable/inter";
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+
+/* ---------------------------------------------------------------------------
+   Tokens de thème — repris des références v0 (oklch, thème clair, accent bordeaux)
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --color-background: oklch(0.967 0.013 91);
+  --color-foreground: oklch(0.16 0 0);
+  --color-card: oklch(0.967 0.013 91);
+  --color-card-foreground: oklch(0.16 0 0);
+  --color-secondary: oklch(0.93 0.013 91);
+  --color-muted: oklch(0.93 0.013 91);
+  --color-muted-foreground: oklch(0.48 0.008 80);
+  --color-border: oklch(0.16 0 0 / 18%);
+  --color-ring: oklch(0.16 0 0 / 40%);
+  --color-bordeaux: oklch(0.36 0.11 17);
+  --color-bordeaux-foreground: oklch(0.967 0.013 91);
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Animations — reprises telles quelles du v0
+--------------------------------------------------------------------------- */
+@keyframes parcours-glow {
+  0% {
+    text-shadow: 0 0 0 transparent;
+    transform: scale(1);
+  }
+  45% {
+    text-shadow: 0 0 28px oklch(0.16 0 0 / 22%), 0 0 60px oklch(0.16 0 0 / 12%);
+    transform: scale(1.04);
+  }
+  100% {
+    text-shadow: 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes parcours-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes parcours-fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes parcours-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-parcours-glow {
+  animation: parcours-glow 1100ms ease-in-out;
+}
+
+.animate-parcours-in {
+  animation: parcours-fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-parcours-out {
+  animation: parcours-fade-out 400ms cubic-bezier(0.55, 0, 0.68, 0.19) both;
+}
+
+.animate-parcours-shake {
+  animation: parcours-shake 420ms ease-in-out;
+}
+
+/* Les écrans : un seul visible à la fois, piloté par le contrôleur JS. */
+.screen[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-parcours-glow,
+  .animate-parcours-in,
+  .animate-parcours-out,
+  .animate-parcours-shake {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}

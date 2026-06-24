@@ -1,0 +1,155 @@
+---
+// Écran 2 — déverrouillage par équation (niveau terminale spé maths).
+// Trois résultats d'analyse composent la date JJ / MM / AA.
+// La date n'apparaît JAMAIS en clair : on compare le SHA-256 de la saisie
+// (chiffres seuls) au hash ci-dessous, écrit en hex.
+import katex from "katex";
+import "katex/dist/katex.min.css";
+
+const render = (tex: string) =>
+  katex.renderToString(tex, { displayMode: true, throwOnError: false });
+
+// Trois résultats à écrire bout à bout : 18 · 0 · 125 → "180125".
+// Découpage choisi pour qu'aucun segment n'ait de zéro initial.
+const parts = [
+  render("\\int_{0}^{3} 4x\\,\\mathrm{d}x"),
+  render("\\ln(1)"),
+  render("\\int_{0}^{5} 3x^{2}\\,\\mathrm{d}x"),
+];
+---
+
+<section
+  data-screen="puzzle"
+  hidden
+  class="screen flex min-h-screen flex-col items-center justify-center px-6 py-16"
+>
+  <div class="flex w-full max-w-[640px] flex-col items-center">
+    <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+      Le déverrouillage
+    </p>
+
+    <p
+      class="mt-12 text-center font-serif text-2xl font-light italic leading-relaxed text-foreground/75 sm:text-3xl"
+    >
+      Trois résultats distincts.<br />Écris-les à la suite pour déverrouiller le passage.
+    </p>
+
+    {/* Le triptyque — chaque ligne donne un nombre de la date JJ / MM / AA */}
+    <div id="puzzle-eq" class="mt-14 flex w-full flex-col items-center gap-9">
+      {
+        parts.map((html, i) => (
+          <div class="flex w-full flex-col items-center">
+            {i > 0 && <hr class="mb-9 h-px w-12 border-0 bg-foreground/15" />}
+            <div class="puzzle-tex text-foreground" set:html={html} />
+          </div>
+        ))
+      }
+    </div>
+
+    <form id="puzzle-form" class="mt-16 flex flex-col items-center gap-6">
+      <div class="flex w-full max-w-[280px] flex-col items-center">
+        <label for="puzzle-input" class="sr-only">Ta réponse, six chiffres</label>
+        <input
+          id="puzzle-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="— — — — — —"
+          class="w-full border-0 border-b border-foreground/30 bg-transparent pb-3 text-center font-serif text-4xl font-light tracking-[0.25em] text-foreground placeholder:tracking-[0.15em] placeholder:text-foreground/20 transition-colors duration-300 focus:border-foreground/70 focus:outline-none disabled:opacity-60 sm:text-5xl"
+        />
+        <p class="mt-4 font-sans text-xs tracking-wide text-muted-foreground">
+          Six chiffres, dans l'ordre.
+        </p>
+      </div>
+
+      <p
+        id="puzzle-error"
+        role="alert"
+        class="h-5 font-sans text-xs uppercase tracking-[0.25em] text-bordeaux opacity-0 transition-opacity duration-300"
+      >
+        Essaie encore.
+      </p>
+
+      <button
+        id="puzzle-submit"
+        type="submit"
+        class="inline-flex items-center justify-center border border-foreground/40 px-10 py-3 font-sans text-xs uppercase tracking-[0.3em] text-foreground transition-all duration-500 ease-out hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-foreground"
+      >
+        Déverrouiller
+      </button>
+    </form>
+  </div>
+</section>
+
+<style>
+  /* KaTeX hérite de la couleur du texte ; on cale juste la taille. */
+  .puzzle-tex :global(.katex) {
+    font-size: 1.7rem;
+  }
+  @media (min-width: 640px) {
+    .puzzle-tex :global(.katex) {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  import { goTo } from "../stores/parcours";
+
+  const EXPECTED =
+    "2ef8a326be2ceefaf68e73fd7870e1500a9cafaff3658736e61667cfcdd48d97";
+
+  async function sha256Hex(input: string): Promise<string> {
+    const data = new TextEncoder().encode(input);
+    const digest = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(digest)]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  const form = document.getElementById("puzzle-form") as HTMLFormElement | null;
+  const input = document.getElementById("puzzle-input") as HTMLInputElement | null;
+  const eq = document.getElementById("puzzle-eq");
+  const errorEl = document.getElementById("puzzle-error");
+  const submit = document.getElementById("puzzle-submit") as HTMLButtonElement | null;
+
+  if (form && input && eq && errorEl && submit) {
+    let solved = false;
+
+    const showError = () => {
+      errorEl.style.opacity = "1";
+      eq.classList.remove("animate-parcours-shake");
+      void (eq as HTMLElement).offsetWidth;
+      eq.classList.add("animate-parcours-shake");
+      window.setTimeout(() => {
+        errorEl.style.opacity = "0";
+      }, 1600);
+    };
+
+    input.addEventListener("input", () => {
+      errorEl.style.opacity = "0";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (solved) return;
+
+      // On ne garde que les chiffres : tolérant aux « / » et espaces.
+      const digits = input.value.replace(/\D/g, "");
+      if (digits.length === 0) return;
+
+      const hash = await sha256Hex(digits);
+      if (hash === EXPECTED) {
+        solved = true;
+        input.disabled = true;
+        submit.disabled = true;
+        submit.textContent = "Ouvert";
+        errorEl.style.opacity = "0";
+        eq.classList.add("animate-parcours-glow");
+        window.setTimeout(() => goTo("presentation"), 1000);
+      } else {
+        showError();
+      }
+    });
+  }
+</script>

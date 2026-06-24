@@ -1,0 +1,33 @@
+---
+import ProgressButton from "../components/ProgressButton.astro";
+---
+
+<section
+  data-screen="intro"
+  class="screen flex min-h-screen flex-col items-center justify-center px-6 py-20"
+>
+  <article class="flex w-full max-w-md flex-col items-center text-center">
+    <p class="font-sans text-xs uppercase tracking-[0.35em] text-muted-foreground">
+      Sur invitation
+    </p>
+
+    <h1
+      class="mt-10 text-balance font-serif text-5xl font-light leading-tight tracking-tight sm:text-6xl"
+    >
+      Surprise
+    </h1>
+
+    <hr class="my-10 h-px w-16 border-0 bg-foreground/30" />
+
+    <div
+      class="flex max-w-sm flex-col gap-4 text-pretty font-serif text-xl font-light leading-relaxed text-foreground/80 sm:text-2xl"
+    >
+      <p>
+        Prends-toi le temps qu'il te faut dans la journée pour parcourir les
+        différentes pages…
+      </p>
+    </div>
+
+    <ProgressButton goto="puzzle" class="mt-12">Continuer</ProgressButton>
+  </article>
+</section>
